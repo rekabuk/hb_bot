@@ -108,8 +108,37 @@ or
 >sudo iwlist wlp1s0 scan | grep ESSID
 
 Driver for RealTek 8188FU USB WiFi dongle
-https://github.com/kelebek333/rtl8188fu
+https://github.com/kelebek333/rtl8188f
 
+Gamepad
+=======
+Check this video for details below
+https://www.youtube.com/watch?v=F5XlNiCKbrY
+
+>Install Gamepad drivers
+sudo apt install joystick jstest-gtk evtest
+>Run test and find Gampad
+evtest
+>Use jstest to get a better idea of whats working
+> can be used to look at gamepad using "old driver"
+jstest-gtk
+
+>Find the ROS2 device ID
+ros2 run joy joy_enumerate_devices
+>
+ros2 run joy joy_node
+>Now in second widow run this command to echo the topic
+ros2 topic echo /joy
+>Use this to show the parameters
+ros2 topic echo /joy
+
+
+>I had some issues with sound not working when gamepad plugged in
+>Fixed this usuing pavucontrol
+apt install pavucontrol
+>Then use pavucontol to disable the gamepad audio
+pavucontrol
+>Use the conf window in pavucontrol
 
 Tablet Teleop ros-ui-react
 ==========================
@@ -120,6 +149,8 @@ RPi - old Separate start command lines
 RPi - New version will start web_video_server if param set to true
 >ros2 launch hb_bot launch_robot.launch.py use_camera_web_server:=true
 
+js_gtk
+
 Dev
 Disable gamepad_node in gamepad.launch.py 
 >ros2 launch hb_bot gamepad.launch.py use_local_gamepad:=false
@@ -127,7 +158,7 @@ Disable gamepad_node in gamepad.launch.py
 >cd ~/ros_ui-react/example
 >npm start
 
-
+game
 SLAM
 ====
 
