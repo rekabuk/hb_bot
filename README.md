@@ -99,24 +99,20 @@ Then run the ROS API node
 RPi
 ===
 
-Monitor WiFi strength
->watch -n1 iwconfig
-
-List available WiFi
->nmcli dev wifi
-or
->sudo iwlist wlp1s0 scan | grep ESSID
-
 Driver for RealTek 8188FU USB WiFi dongle
-This no longer exists
-https://github.com/kelebek333/rtl8188f
-So I used this
 >sudo add-apt-repository ppa:kelebek333/kablosuz
 >sudo apt update
 >sudo apt install rtl8188fu-dkms
 
+Need to install network manager
+>sudo apt install network-manager
 
+List available WiFi
+>nmcli dev wifi
 
+>nmcli r wifi on
+
+>sudo nmcli d wifi connect 'Skynet Global Defense Network' password 26d8ecb29a
 
 Gamepad
 =======
