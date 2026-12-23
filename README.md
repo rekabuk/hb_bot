@@ -111,9 +111,10 @@ Driver for RealTek 8188FU USB WiFi dongle
 This no longer exists
 https://github.com/kelebek333/rtl8188f
 So I used this
-sudo add-apt-repository ppa:kelebek333/kablosuz
-sudo apt update
-sudo apt install rtl8188fu-dkms
+>sudo add-apt-repository ppa:kelebek333/kablosuz
+>sudo apt update
+>sudo apt install rtl8188fu-dkms
+
 
 
 
