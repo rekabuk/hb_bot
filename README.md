@@ -96,13 +96,8 @@ Run ROS2 bridge with debug and rosapi
 Then run the ROS API node
 >ros2 run rosapi rosapi_node
 
-RPi
-===
-
-Driver for RealTek 8188FU USB WiFi dongle
->sudo add-apt-repository ppa:kelebek333/kablosuz<br>
->sudo apt update<br>
->sudo apt install rtl8188fu-dkms<br>
+RPi WiFi
+========
 
 Need to install network manager
 >sudo apt install network-manager
@@ -110,13 +105,14 @@ Need to install network manager
 List available WiFi
 >nmcli dev wifi
 
+Switch WiFi on?
 >nmcli r wifi on
 
 >sudo nmcli d wifi connect 'Skynet Global Defense Network' password 26d8ecb29a
 
 
-I also tried this
------------------
+I tried this and it worked
+===============================
 
 1. Confirm the device and build tools
 
