@@ -100,9 +100,9 @@ RPi
 ===
 
 Driver for RealTek 8188FU USB WiFi dongle
->sudo add-apt-repository ppa:kelebek333/kablosuz
->sudo apt update
->sudo apt install rtl8188fu-dkms
+>sudo add-apt-repository ppa:kelebek333/kablosuz<br>
+>sudo apt update<br>
+>sudo apt install rtl8188fu-dkms<br>
 
 Need to install network manager
 >sudo apt install network-manager
@@ -113,6 +113,54 @@ List available WiFi
 >nmcli r wifi on
 
 >sudo nmcli d wifi connect 'Skynet Global Defense Network' password 26d8ecb29a
+
+
+I also tried this
+-----------------
+
+1. Confirm the device and build tools
+
+>lsusb | grep -i realtek
+>sudo apt update
+>sudo apt install -y build-essential git dkms "linux-headers-$(uname -r)"
+
+Look for Realtek Semiconductor Corp. RTL8188FTV (or USB ID 0bda:f179).
+
+2. Rebuild & reinstall via DKMS
+
+If you already have an older DKMS module registered (for example rtl8188fu/1.0), remove it first so DKMS rebuilds cleanly from the updated source:
+
+>sudo dkms status
+# Example removal if present:
+# sudo dkms remove rtl8188fu/1.0 --all
+
+Clone the rtl8188fu source (commonly referenced via the use-RTL8188FTV-on-linux guide on GitHub and kelebek333/rtl8188fu forks), register, build, and install:
+
+>git clone https://github.com
+>cd rtl8188fu
+>sudo dkms add .
+>sudo dkms autoinstall
+>sudo cp -f ./firmware/rtl8188fufw.bin /lib/firmware/rtlwifi/
+
+(If dkms autoinstall reports a version mismatch, check dkms.conf in the repo for the exact PACKAGE_VERSION and run sudo dkms build rtl8188fu/<version> followed by sudo dkms install rtl8188fu/<version>.)
+
+3. Apply stability options & reload
+
+Realtek rtl8188fu adapters frequently drop or freeze under aggressive power saving, so add a modprobe drop-in and reload:
+
+>echo "options rtl8188fu rtw_power_mgnt=0 rtw_enusbss=0 rtw_ips_mode=0" | sudo tee /etc/modprobe.d/rtl8188fu.conf
+>sudo modprobe -rv rtl8188fu 2>/dev/null || true
+>sudo modprobe -v rtl8188fu
+
+If you also installed via the ppa:kelebek333/kablosuz (rtl8188fu-dkms) route previously, you can force a reinstall of that package after a kernel upgrade (sudo apt install --reinstall rtl8188fu-dkms) instead of mixing manual DKMS trees.
+
+4. Verify
+
+>lsmod | grep 8188
+>modinfo rtl8188fu | head -n 15
+>sudo lshw -C network | grep -E "logical name|driver"
+
+A reboot is usually cleanest after rebuilding so NetworkManager and udev pick up the fresh module.
 
 Gamepad
 =======
