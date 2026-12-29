@@ -6,12 +6,10 @@ And finally the great videos by Josh Newans https://www.youtube.com/c/Articulate
 Thank-you to all you guys!
 
 
-
-Useful Notes
-============
+# Useful Notes
 More for my own memory than anything else!
 
-ROS2 Install
+# ROS2 Install
 >https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html
 
 >sudo apt install ros-humble-ros2-control ros-humble-ros2-controllers
@@ -21,22 +19,18 @@ ROS2 Install
 >colcon build --symlink-install --packages-select ros2_hoverboard_hardware
 
 
-Normal run
-----------
+# Normal run
 On bot run
 >ros2 launch hb_bot launch_robot.launch.py
 
 On host run - set use_local_gamepad false when running with "ros-ui-react"
 >ros2 launch hb_bot gamepad.launch.py use_local_gamepad:=true
 
-
-
 Run Teleop twist stand alone
 >ros2 run teleop_twist_keyboard teleop_twist_keyboard -r /cmd_vel:=/diff_cont/cmd_vel_unstamped
 
 
-PI camera
-=========
+# PI camera
 
 Add ROS camera driver
 >sudo apt install libraspberrypi-bin v4l-utils ros-humble-v4l2-camera
@@ -62,11 +56,10 @@ Run ROS camera standalone
 ROS image viewer
 >ros2 run rqt_image_view rqt_image_view
 
-Lidar
-=====
-Build YLidar SDK
-----------------
 
+# Lidar
+
+## Build YLidar SDK
 >git clone https://github.com/YDLIDAR/YDLidar-SDK.git<br>
 >cd YDLidar-SDK/<br>
 >mkdir build<br>
@@ -75,16 +68,13 @@ Build YLidar SDK
 >make<br>
 >sudo make install<br>
 
-Download ROS2 driver for YLidar
--------------------------------
+## Download ROS2 driver for YLidar
 >git clone https://github.com/rekabuk/ydlidar_ros2_driver.git
 
-laser filters
--------------
+##laser filters
 >sudo apt-get install ros-humble-laser-filters
 
-FoxGlove
-========
+# FoxGlove
 >sudo apt install ros-humble-rosbridge-suite
 
 run ROS2 bridge
@@ -96,8 +86,7 @@ Run ROS2 bridge with debug and rosapi
 Then run the ROS API node
 >ros2 run rosapi rosapi_node
 
-RPi WiFi
-========
+# RPi WiFi
 
 Need to install network manager
 >sudo apt install network-manager
@@ -111,8 +100,7 @@ Switch WiFi on?
 >sudo nmcli d wifi connect 'Skynet Global Defense Network' password 26d8ecb29a
 
 
-I tried this and it worked
-===============================
+# I tried this and it worked
 
 1. Confirm the device and build tools
 
@@ -127,8 +115,8 @@ Look for Realtek Semiconductor Corp. RTL8188FTV (or USB ID 0bda:f179).
 If you already have an older DKMS module registered (for example rtl8188fu/1.0), remove it first so DKMS rebuilds cleanly from the updated source:
 
 >sudo dkms status
-# Example removal if present:
-# sudo dkms remove rtl8188fu/1.0 --all
+Example removal if present:
+sudo dkms remove rtl8188fu/1.0 --all
 
 Clone the rtl8188fu source (commonly referenced via the use-RTL8188FTV-on-linux guide on GitHub and kelebek333/rtl8188fu forks), register, build, and install:
 
@@ -158,8 +146,7 @@ If you also installed via the ppa:kelebek333/kablosuz (rtl8188fu-dkms) route pre
 
 A reboot is usually cleanest after rebuilding so NetworkManager and udev pick up the fresh module.
 
-Gamepad
-=======
+# Gamepad
 Check this video for details below
 https://www.youtube.com/watch?v=F5XlNiCKbrY
 
@@ -188,8 +175,8 @@ apt install pavucontrol
 pavucontrol
 >Use the conf window in pavucontrol
 
-Tablet Teleop ros-ui-react
-==========================
+# Tablet Teleop ros-ui-react
+
 RPi - old Separate start command lines
 >ros2 run web_video_server web_video_server
 >ros2 launch hb_bot launch_robot.launch.py 
@@ -206,17 +193,15 @@ Disable gamepad_node in gamepad.launch.py
 >cd ~/ros_ui-react/example
 >npm start
 
-game
-SLAM
-====
+# SLAM
 
 >sudo apt install ros-humble-slam-toolbox
 
 >ros2 launch slam_toolbox online_async_launch.py params_file:=./src/hb_bot/config/mapper_params_online_async.yaml 
 
 
-RPI GPIO
-========
+# RPI GPIO
+
 Pi GPIO https://abyz.me.uk/rpi/pigpio/download.html
 
 >wget https://github.com/joan2937/pigpio/archive/master.zip
@@ -231,8 +216,8 @@ So we use cronjob to start pigpiod deamon on startup
 The add this line to file
 >@reboot              /usr/bin/chrt -r 99; /usr/local/bin/pigpiod
 
-RPI I2C
-=======
+# RPI I2C
+
 Removed R8 and R9 5V pullups on BNO055 to prevent damage to RPI4. 
 I believe RPI4 has on board 1K8 pullups to 3v3
 >https://learn.adafruit.com/adafruit-bno055-absolute-orientation-sensor/downloads
@@ -251,21 +236,15 @@ ROS2 driver
 
 Need to rotate bot in 3 dimensions to acheive calibration - need to load from file somehow???
 
-FOXGLOVE
-========
+# FOXGLOVE
 
 Create extension
 >https://foxglove.dev/blog/building-a-custom-react-panel-with-foxglove-studio-extensions
 
 Install "Yarn" to compile extension
 >sudo apt-get install yarn
-=======
 
-
-Foxglove
-========
-
-
+# Misc??
 After getting extension from git, use this to get all the libraries
 >npm install 
 
