@@ -10,10 +10,10 @@ Thank-you to all you guys!
 More for my own memory than anything else!
 
 # ROS2 Install
->https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html
+>https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debians.html
 
->sudo apt install ros-humble-ros2-control ros-humble-ros2-controllers
->sudo apt install ros-humble-xacro
+>sudo apt install ros-jazzy-ros2-control ros-jazzy-ros2-controllers
+>sudo apt install ros-jazzy-xacro
 
 >colcon build --symlink-install 
 >colcon build --symlink-install --packages-select ros2_hoverboard_hardware
