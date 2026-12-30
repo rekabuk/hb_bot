@@ -150,13 +150,14 @@ A reboot is usually cleanest after rebuilding so NetworkManager and udev pick up
 Check this video for details below
 https://www.youtube.com/watch?v=F5XlNiCKbrY
 
->Install Gamepad drivers
-sudo apt install joystick jstest-gtk evtest
->Run test and find Gampad
-evtest
->Use jstest to get a better idea of whats working
-> can be used to look at gamepad using "old driver"
-jstest-gtk
+## Install Gamepad drivers
+>sudo apt install joystick jstest-gtk evtest
+Run test and find Gampad
+>evtest
+
+## Use jstest to get a better idea of whats working
+can be used to look at gamepad using "old driver"
+>jstest-gtk
 
 >Find the ROS2 device ID
 ros2 run joy joy_enumerate_devices
