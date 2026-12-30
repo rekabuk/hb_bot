@@ -33,13 +33,13 @@ Run Teleop twist stand alone
 # PI camera
 
 Add ROS camera driver
->sudo apt install libraspberrypi-bin v4l-utils ros-humble-v4l2-camera
+>sudo apt install libraspberrypi-bin v4l-utils ros-jazzy-v4l2-camera
 
 Add to video group
 >sudo usermod -aG video andrew
 
 Add ROS image transports
->sudo apt install ros-humble-image-transport-plugins
+>sudo apt install ros-jazzy-image-transport-plugins
 
 Check camera
 >vt_cgencmd gecamera
@@ -73,18 +73,6 @@ ROS image viewer
 
 ##laser filters
 >sudo apt-get install ros-humble-laser-filters
-
-# FoxGlove
->sudo apt install ros-humble-rosbridge-suite
-
-run ROS2 bridge
->ros2 run rosbridge_server rosbridge_websocket
-
-Run ROS2 bridge with debug and rosapi
->ros2 run rosbridge_server rosbridge_websocket DEBUG=ros2-web-bridge* node bin/rosbridge.js
-
-Then run the ROS API node
->ros2 run rosapi rosapi_node
 
 # RPi WiFi
 
@@ -196,7 +184,7 @@ Disable gamepad_node in gamepad.launch.py
 
 # SLAM
 
->sudo apt install ros-humble-slam-toolbox
+>sudo apt install ros-jazzy-slam-toolbox
 
 >ros2 launch slam_toolbox online_async_launch.py params_file:=./src/hb_bot/config/mapper_params_online_async.yaml 
 
@@ -239,10 +227,31 @@ Need to rotate bot in 3 dimensions to acheive calibration - need to load from fi
 
 # FOXGLOVE
 
-Create extension
+Foxglove install docs are here
+https://docs.ros.org/en/humble/p/foxglove_bridge/?googsrc=ai-uk
+
+Install
+>sudo apt-get update
+>sudo apt install ros-$ROS_DISTRO-foxglove-bridge
+
+Start bridge
+>ros2 launch foxglove_bridge foxglove_bridge_launch.xml
+
+Creating an extension - Why?
 >https://foxglove.dev/blog/building-a-custom-react-panel-with-foxglove-studio-extensions
 
-Install "Yarn" to compile extension
+run ROS2 bridge
+>ros2 run rosbridge_server rosbridge_websocket
+
+Run ROS2 bridge with debug and rosapi
+>ros2 run rosbridge_server rosbridge_websocket DEBUG=ros2-web-bridge* node bin/rosbridge.js
+
+Then run the ROS API node
+>ros2 run rosapi rosapi_node
+
+
+
+Install "Yarn" to compile extension - used for .js, although I am not sure where it is used
 >sudo apt-get install yarn
 
 # Misc??
