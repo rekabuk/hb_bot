@@ -256,7 +256,31 @@ Install "Yarn" to compile extension - used for .js, although I am not sure where
 
 # Misc??
 After getting extension from git, use this to get all the libraries
->npm install 
+>npm install
 
+
+# hb_xicro
+
+
+Do this
+>cd ~/xxx_ws
+>colcon build
+>source install/setup.bash
+
+Wrong script so I don't think we need this
+ >chmod +x ~/hb_dev/src/Xicro/xicro_pkg/scripts/xicro_node_hb_xicro.p
+
+Generate node scripts using
+> ros2 run xicro_pkg generate_xicro_node.py -mcu_type arduino
+
+run with
+
+>ros2 run xicro_pkg xicro_node_hb_xicro_ID_1_arduino.py
+
+executable generated in
+~/hb_dev/ src/Xicro/xicro_pkg/scripts/
+
+
+>ros2 run xicro_pkg xicro_node_hb_xicro_ID_1_arduino.py
 
 
